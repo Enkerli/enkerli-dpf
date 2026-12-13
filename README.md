@@ -95,7 +95,7 @@ submodule at a pinned commit:
 
 | Plugin | Repository | Path |
 |---|---|---|
-| Consort, GloriArp | music-suite | `plugins/enkerli-dpf` |
+| Consort, GloriArp | mtilt-suite | `plugins/enkerli-dpf` |
 | Twirl | twirl-dpf | `enkerli-dpf` |
 
 A change here reaches a plugin when that repository moves its submodule to
