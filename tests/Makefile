@@ -5,7 +5,7 @@
 #                when its checkout is found and skipped otherwise: Consort and
 #                GloriArp in music-suite (SUITE, this repo's parent's parent
 #                when it is music-suite's plugins/enkerli-dpf), Twirl in
-#                twirl-dpf (TWIRL; pass TWIRL=.. from twirl-dpf's own
+#                twirl-dpf (TWIRL, from this tests folder; pass TWIRL=../.. from twirl-dpf's own
 #                enkerli-dpf submodule).
 # Fetches the CLAP headers once (clap-wrapper brings them on the Mac).
 CXX ?= g++

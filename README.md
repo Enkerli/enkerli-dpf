@@ -116,7 +116,7 @@ paths in every checkout, CI file and `suite-build` at once.
 ```sh
 make -C tests                              # here: the glue (plain and ASan/UBSan)
 make -C plugins/enkerli-dpf/tests          # in music-suite: also Consort's and GloriArp's glue files
-make -C enkerli-dpf/tests TWIRL=..         # in twirl-dpf: also Twirl's
+make -C enkerli-dpf/tests TWIRL=../..      # in twirl-dpf: also Twirl's
 make -C plugins/gloriarp-dpf/tests glue    # in music-suite: GloriArp's Mac code path on Linux, through the real DPF
 ```
 
