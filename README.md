@@ -48,7 +48,7 @@ include $(ENKERLI_DPF)/plugin.mk
 ```cpp
 #include "MyPiecePageApple.hpp"   // the piece's page interface
 #define ENKERLI_GLUE_PAGE_ACCESS  MyPiecePageAccess
-#define ENKERLI_GLUE_LAST_CREATED myPieceLastCreated()
+#define ENKERLI_GLUE_LAST_CREATED myPieceLastCreated   // MyPiecePageAccess*& ()
 #define ENKERLI_GLUE_WIDTH  980
 #define ENKERLI_GLUE_HEIGHT 760
 #include "ClapGlue.hpp"
