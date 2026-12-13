@@ -106,7 +106,7 @@ This folder started in music-suite (music-suite commit 183182e, PR #148) and
 moved here unchanged, apart from this section and the tests finding the
 plugins from either repository.
 
-DPF itself is not in here. It is still a submodule in music-suite's
+DPF itself is not in here. It is still a submodule in mtilt-suite's
 `plugins/consort-dpf/dpf`, which GloriArp also builds against, and Twirl keeps
 its own at the same pin. Moving it here is a separate step: it would change
 paths in every checkout, CI file and `suite-build` at once.
@@ -115,9 +115,9 @@ paths in every checkout, CI file and `suite-build` at once.
 
 ```sh
 make -C tests                              # here: the glue (plain and ASan/UBSan)
-make -C plugins/enkerli-dpf/tests          # in music-suite: also Consort's and GloriArp's glue files
+make -C plugins/enkerli-dpf/tests          # in mtilt-suite: also Consort's and GloriArp's glue files
 make -C enkerli-dpf/tests TWIRL=../..      # in twirl-dpf: also Twirl's
-make -C plugins/gloriarp-dpf/tests glue    # in music-suite: GloriArp's Mac code path on Linux, through the real DPF
+make -C plugins/gloriarp-dpf/tests glue    # in mtilt-suite: GloriArp's Mac code path on Linux, through the real DPF
 ```
 
 `tests/glue_test.cpp` checks the glue's promises against a stand-in DPF: the
@@ -155,4 +155,4 @@ From DPF_MIGRATION.md's list, still to come, and only when a plugin needs them:
 - **clap-wrapper patches** (scenes, a play-and-record session for the iPad,
   the AUv3 factory class name), to offer upstream.
 
-Public domain (CC0), as the rest of music-suite.
+Public domain (CC0), as the rest of the MTILT Suite.
