@@ -155,4 +155,6 @@ From DPF_MIGRATION.md's list, still to come, and only when a plugin needs them:
 - **clap-wrapper patches** (scenes, a play-and-record session for the iPad,
   the AUv3 factory class name), to offer upstream.
 
-Public domain (CC0), as the rest of the MTILT Suite.
+Public domain: CC0-1.0 ([LICENSE](LICENSE)), as the suite's own code is. DPF itself
+is ISC, and a plugin built on this also carries what DPF and clap-wrapper
+bring in; the suite-wide overview is at <https://mtilt.ca/doc.html?p=licences>.
