@@ -15,7 +15,7 @@
 #         page's clock or sequencer goes on and its messages are collected
 #   0005  a CLAP passes MIDI SysEx in and out (CLAP_EVENT_MIDI_SYSEX), as DPF's
 #         LV2 already does: the suite's messages (a piece's chords) between
-#         plug-ins, on the Mac through clap-wrapper's AU and VST3 too
+#         plug-ins (whether clap-wrapper's AU and VST3 on the Mac carry it is untried)
 # The comments inside each patch say more. Used by the Makefiles of
 # Consort and GloriArp (music-suite) and Twirl (twirl-dpf).
 set -eu
