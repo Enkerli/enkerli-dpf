@@ -26,7 +26,7 @@ this in a host yet.
 | `apple/SceneDelegate.m` | The iPad app's scene delegate. iPadOS 27 stops apps at launch that don't have one, and clap-wrapper's iPad host (0.18) doesn't. | the CMake helpers below |
 | `apple/embed.cmake` | Turns a page (`index.html`) into a C array, so the page is built into the binary. | the CMake helpers below |
 | `apple/EnkerliDpf.cmake` | Four small CMake helpers: `enkerli_dpf_embed_page`, `enkerli_dpf_glue`, `enkerli_dpf_entry_source`, `enkerli_dpf_ios_scene`. | each plugin's `apple/CMakeLists.txt` |
-| `patches/` | Four fixes to DPF (a CLAP's bundle path on Linux, the web view on SIGTERM, keyboard focus in the web view, the CLAP idle while a window is hidden), kept here until they are accepted upstream. | each plugin's `make patch` |
+| `patches/` | Five fixes to DPF (a CLAP's bundle path on Linux, the web view on SIGTERM, keyboard focus in the web view, the CLAP idle while a window is hidden, MIDI SysEx in and out of a CLAP), kept here until they are accepted upstream. | each plugin's `make patch` |
 | `patch-dpf.sh` | Applies `patches/` to a DPF checkout, skipping any that are already in. | each plugin's `make patch` |
 | `tests/` | The glue checked against a stand-in DPF, and each plugin's glue file compiled against it. | `make -C tests`, CI (`enkerli-dpf.yml`) |
 

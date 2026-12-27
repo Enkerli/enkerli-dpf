@@ -1,0 +1,66 @@
+--- a/distrho/src/DistrhoPluginCLAP.cpp
++++ b/distrho/src/DistrhoPluginCLAP.cpp
+@@ -1056,6 +1056,13 @@
+                        #endif
+                         break;
+                     case CLAP_EVENT_MIDI_SYSEX:
++                        // enkerli-dpf 0005: SysEx in, as LV2 and VST3 already pass it (the suite's messages)
++                        DISTRHO_SAFE_ASSERT_UINT2_BREAK(event->size == sizeof(clap_event_midi_sysex_t),
++                                                        event->size, sizeof(clap_event_midi_sysex_t));
++                       #if DISTRHO_PLUGIN_WANT_MIDI_INPUT
++                        addSysexEvent(reinterpret_cast<const clap_event_midi_sysex_t*>(event));
++                       #endif
++                        break;
+                     case CLAP_EVENT_MIDI2:
+                         break;
+                     }
+@@ -1420,6 +1427,28 @@
+         midiEvent.size  = 3;
+         std::memcpy(midiEvent.data, event->data, 3);
+     }
++
++    // enkerli-dpf 0005: the host's buffer stays valid for this process call, as the plugin reads it
++    void addSysexEvent(const clap_event_midi_sysex_t* const event) noexcept
++    {
++        DISTRHO_SAFE_ASSERT_UINT_RETURN(event->port_index == 0, event->port_index,);
++
++        if (fMidiEventCount == kMaxMidiEvents || event->buffer == nullptr || event->size == 0)
++            return;
++
++        MidiEvent& midiEvent(fMidiEvents[fMidiEventCount++]);
++        midiEvent.frame = event->header.time;
++        midiEvent.size  = event->size;
++        if (event->size > MidiEvent::kDataSize)
++        {
++            midiEvent.dataExt = event->buffer;
++        }
++        else
++        {
++            std::memcpy(midiEvent.data, event->buffer, event->size);
++            midiEvent.dataExt = nullptr;
++        }
++    }
+    #endif
+ 
+     void setParameterValueFromEvent(const clap_event_param_value_t* const event)
+@@ -2136,7 +2165,19 @@
+         DISTRHO_SAFE_ASSERT_RETURN(fOutputEvents != nullptr, false);
+ 
+         if (midiEvent.size > 3)
+-            return true;
++        {
++            // enkerli-dpf 0005: SysEx out (F0 … F7) as CLAP's own event; its bytes must stay valid until the host
++            // has read the block's output, which the plugin keeps them for. Anything else this long is dropped,
++            // as before.
++            const uint8_t* const data = midiEvent.size > MidiEvent::kDataSize ? midiEvent.dataExt : midiEvent.data;
++            if (data == nullptr || data[0] != 0xF0)
++                return true;
++            const clap_event_midi_sysex_t clapSysex = {
++                { sizeof(clap_event_midi_sysex_t), midiEvent.frame, 0, CLAP_EVENT_MIDI_SYSEX, CLAP_EVENT_IS_LIVE },
++                0, data, midiEvent.size
++            };
++            return fOutputEvents->try_push(fOutputEvents, &clapSysex.header);
++        }
+ 
+         const clap_event_midi clapEvent = {
+             { sizeof(clap_event_midi), midiEvent.frame, 0, CLAP_EVENT_MIDI, CLAP_EVENT_IS_LIVE },
