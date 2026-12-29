@@ -7,12 +7,21 @@ on:
   pull_request:
   workflow_dispatch:
 
+# One build per branch and event (Dec 29): a newer push replaces a queued or
+# running build of its branch; on main it only replaces one still waiting.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+# The macOS leg: the repository variable MAC_RUNNER, when set, sends it (for
+# pushes and hand-started runs) to the self-hosted runner with that label
+# (Alex's Mac, mbam1); unset, or for pull requests, GitHub's macos-latest.
 jobs:
   glue:
     strategy:
       matrix:
         os: [ ubuntu-latest, macos-latest ]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-latest' && vars.MAC_RUNNER != '' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && fromJSON(format('["self-hosted","macOS","ARM64","{0}"]', vars.MAC_RUNNER)) || matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - name: Glue tests
